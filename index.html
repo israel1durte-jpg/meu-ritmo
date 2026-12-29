@@ -34,9 +34,7 @@ button:active { transform:scale(.98); }
 .medidas { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:20px 14px; }
 .medidas span { display:block; font-size:15px; color:var(--suave); } .medidas b { font-size:34px; line-height:1.15; white-space:nowrap; } .medidas small { color:var(--suave); }
 .morcego svg { display:block; width:100%; overflow:visible; }
-.corpo { fill:#17171A; stroke:var(--aco); stroke-width:1; }
-#lava { fill:#4A4A51; transform:translateY(134px); transition:transform 1.4s cubic-bezier(.16,1,.3,1); }
-#onda { animation:onda 7s linear infinite; } @keyframes onda { to { transform:translateX(-80px); } }
+.morcego path { fill:var(--lava); } .morcego .brilho { fill:none; stroke:var(--lava); stroke-linejoin:round; stroke-opacity:.03; }
 .total { text-align:center; margin-top:18px; } .total b { display:block; font-size:clamp(76px,26vw,116px); line-height:.95; } .total span { display:block; margin-top:12px; font-style:italic; font-size:20px; }
 .meta { display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid var(--borda); } .meta span { color:var(--suave); text-align:right; }
 .fio { height:3px; background:var(--borda); } .fio i { display:block; height:100%; background:var(--lava); transform-origin:left; transform:scaleX(0); transition:transform 1s cubic-bezier(.16,1,.3,1); }
@@ -50,7 +48,7 @@ body::before { content:''; position:fixed; z-index:1; inset:0 0 auto; height:env
 nav { position:fixed; inset:auto 0 0; display:flex; background:var(--noite); border-top:1px solid var(--borda); padding-bottom:env(safe-area-inset-bottom); } nav button { flex:1; min-height:60px; color:var(--suave); font-size:15px; } nav [aria-current=page] { color:var(--tinta); font-style:italic; box-shadow:inset 0 2px var(--lava); }
 dialog { border:1px solid var(--borda); border-radius:12px; background:var(--placa); color:var(--tinta); width:min(92vw,480px); max-height:85vh; padding:24px; } html:has(dialog[open]) { overflow:hidden; } dialog::backdrop { background:#000c; }
 dialog form { display:grid; gap:18px; } dialog h2 { margin:0; font-size:20px; } label { display:grid; gap:6px; font-size:15px; } input, textarea { width:100%; border:1px solid var(--aco); border-radius:6px; padding:12px; background:var(--noite); font-size:17px; } ol { margin:0; padding-left:22px; display:grid; gap:10px; }
-@media (prefers-reduced-motion: reduce) { section, #onda { animation:none; } #lava, .fio i { transition:none; } }
+@media (prefers-reduced-motion: reduce) { section { animation:none; } .fio i { transition:none; } }
 </style>
 </head>
 <body>
@@ -131,15 +129,14 @@ const medida = (nome, valor, un = '') => `<div><span>${nome}</span><b class="num
 const medidaKcal = (m, metros, tempo, alts) => { const c = calorias(m, metas.peso, metros, tempo, subida(alts)); return c == null ? '' : medida('Calorias', '≈ ' + n(c), 'kcal'); };
 const linha = t => `<button class="treino cartao" data-treino="${Number(t.inicio)}"><div><b>${nomeMod(t.mod)}</b><div class="suave">${new Date(t.inicio).toLocaleString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div><div><b class="num">${km(t.metros)} km</b><div class="suave">${relogio(t.tempo)}</div></div></button>`;
 
-// O morcego enche de lava conforme os passos do dia; o fio mostra os km da semana.
+// O morcego fica sempre inteiro em lava; o número mostra os passos do dia e o fio, os km da semana.
 const MORCEGO = 'M160 49L166 47L173 26C176 38 178 48 181 56C194 58 207 52 213 40C217 32 218 24 217 16C262 26 298 58 314 112C300 97 281 95 266 108C253 96 231 98 218 115C200 103 174 113 160 150C146 113 120 103 102 115C89 98 67 96 54 108C39 95 20 97 6 112C22 58 58 26 103 16C102 24 103 32 107 40C113 52 126 58 139 56C142 48 144 38 147 26L154 47L160 49Z';
-$('pista').innerHTML = `<svg viewBox="0 10 320 146" aria-hidden="true"><clipPath id="forma"><path d="${MORCEGO}"/></clipPath><path class="corpo" d="${MORCEGO}"/><g><g clip-path="url(#forma)"><g id="lava"><g id="onda"><path d="M0 16q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0V170H0Z"/><g fill="none" stroke="var(--lava)">${[[26, .08], [17, .13], [10, .22], [4, 1]].map(([l, o]) => `<path d="M0 16q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0" stroke-width="${l}" stroke-opacity="${o}"/>`).join('')}</g></g></g></g></g></svg><div class="total"><b class="num" id="nPassos"></b><span class="suave" id="dePassos"></span></div>`;
+$('pista').innerHTML = `<svg viewBox="0 10 320 146" aria-hidden="true">${[...Array(14)].map((_, i) => `<path class="brilho" d="${MORCEGO}" stroke-width="${2 + i * 2}"/>`).join('')}<path d="${MORCEGO}"/></svg><div class="total"><b class="num" id="nPassos"></b><span class="suave" id="dePassos"></span></div>`;
 const parte = v => Math.min(Math.max(v, 0), 1);
 
 function desenhar() {
   const hoje = passos[diaISO(new Date())], metros = metrosSemana(inicioSemana(new Date()));
   $('nPassos').textContent = hoje == null ? '–' : n(hoje); 
-  $('lava').style.transform = `translateY(${hoje ? (1 - parte(hoje / metas.passos)) * 134 - (hoje >= metas.passos ? 6 : 0) : 150}px)`;
   const fp = metas.passos - (hoje || 0), fk = metas.km * 1000 - metros;
   $('dePassos').textContent = hoje == null ? `Meta: ${n(metas.passos)} passos` : fp > 0 ? fp === 1 ? 'Falta 1 passo' : `Faltam ${n(fp)} passos` : 'Meta de hoje batida';
   $('faltas').innerHTML = `<div class="meta"><b>Semana</b><span>${fk > 0 ? `${km(metros)} de ${n(metas.km)} km` : `${km(metros)} km, meta batida`}</span></div><div class="fio"><i style="transform:scaleX(${parte(metros / 1000 / metas.km)})"></i></div>`;
