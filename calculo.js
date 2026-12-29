@@ -33,13 +33,21 @@ function parciais(perc) {
   if (resto >= 50) lista.push({ metros: resto, tempo: fim.t - inicio });
   return lista;
 }
-// Ignora oscilações do GPS menores que 3 m.
-function subida(alts) {
+// Suaviza a altitude do GPS, que oscila, e ignora variações menores que 3 m.
+function subida(brutas) {
+  const alts = brutas.map((_, i) => { const k = Math.min(15, i, brutas.length - 1 - i), v = brutas.slice(i - k, i + k + 1); return v.reduce((s, a) => s + a, 0) / v.length; });
   let base = alts[0], ganho = 0;
   for (const a of alts) {
     if (a - base >= 3) { ganho += a - base; base = a; } else if (a < base) base = a;
   }
   return ganho;
+}
+// Estimativa em kcal. A pé: equações do ACSM (inclui o gasto de repouso). Bicicleta: MET pela velocidade média.
+function calorias(mod, peso, metros, segundos, subiu = 0) {
+  const min = segundos / 60;
+  if (!(peso > 0 && metros > 0 && min > 0)) return null;
+  if (mod === 'pedalada') { const v = metros / min * .06; return (v < 16 ? 4 : v < 19 ? 6.8 : v < 22.5 ? 8 : v < 26 ? 10 : 12) * peso * min / 60; }
+  return peso / 200 * ((mod === 'corrida' ? .2 * metros + .9 * subiu : .1 * metros + 1.8 * subiu) + 3.5 * min);
 }
 const km = m => (m / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function relogio(s) {
@@ -51,16 +59,18 @@ const ritmo = (s, m) => { const r = s / (m / 1000); return r > 0 && r < 3600 ? r
 const diaISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // Aceita só um número (hoje) ou linhas "2026-12-29;8123". Devolve null se não entender.
 function lerPassos(texto, hoje) {
-  const inteiro = s => Math.round(Number(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(',', '.')));
-  const saida = {};
-  for (const linha of texto.trim().split(/\n+/)) {
-    const l = linha.trim(), m = l.match(/^(\d{4}-\d{2}-\d{2})[^;]*;\s*([\d.,]+)$/);
-    const [dia, bruto] = m ? [m[1], m[2]] : [hoje, l];
-    if (!/^\d[\d.,]*$/.test(bruto)) return null;
-    const n = inteiro(bruto);
-    if (!(n >= 0 && n < 200000)) return null;
-    saida[dia] = n;
+  const linhas = texto.split('\n').map(l => l.replace(/\s*passos?\s*$/i, '').trim()).filter(Boolean), saida = {};
+  if (!linhas.length) return null;
+  for (const l of linhas) {
+    const m = l.match(/^(\d{4}-\d{2}-\d{2})[^;]*;\s*(.+)$/), bruto = m ? m[2] : l;
+    if (!m && linhas.length > 1) return null; // vários números sem data: não dá para saber qual vale
+    // Ponto, vírgula ou espaço antes de 3 algarismos separa milhar; senão é decimal.
+    const q = bruto.match(/^(\d{1,3}(?:([.,\s])\d{3})(?:\2\d{3})*|\d+)([.,]\d+)?$/);
+    if (!q) return null;
+    const n = Math.round(Number(q[1].replace(/\D/g, '') + (q[3] || '').replace(',', '.')));
+    if (!(n < 200000)) return null;
+    saida[m ? m[1] : hoje] = n;
   }
   return saida;
 }
-if (typeof module !== 'undefined') module.exports = { metrosEntre, percurso, parciais, subida, km, relogio, ritmo, diaISO, lerPassos };
+if (typeof module !== 'undefined') module.exports = { calorias, metrosEntre, percurso, parciais, subida, km, relogio, ritmo, diaISO, lerPassos };

@@ -7,68 +7,71 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Ritmo">
-<meta name="theme-color" content="#E9EFF5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C1A2B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070708">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone.png">
 <style>
-:root { color-scheme: light dark; --fundo:#E9EFF5; --cartao:#fff; --tinta:#10233F; --suave:#53657D; --pista:#1D5FB4; --bastao:#FFC629; --gramado:#2F7D57; --linha:#D3DDE8; --perigo:#B3261E; }
-@media (prefers-color-scheme: dark) { :root { --fundo:#0C1A2B; --cartao:#15273D; --tinta:#EAF1F8; --suave:#A3B4C8; --pista:#3F83DB; --gramado:#57B486; --linha:#2A3F59; --perigo:#FF9B93; } }
+:root { color-scheme: dark; --noite:#070708; --placa:#101012; --borda:#26262A; --aco:#3A3A40; --tinta:#F2F1EF; --suave:#9B9AA0; --lava:#FC240F; }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--fundo); color:var(--tinta); font:17px/1.4 -apple-system, system-ui, sans-serif; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--noite); color:var(--tinta); font:18px/1.45 ui-serif, "New York", Georgia, serif; -webkit-tap-highlight-color:transparent; }
 [hidden] { display:none !important; }
-main { max-width:560px; margin:auto; padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 90px); }
-section { display:grid; gap:16px; }
-h1 { font-size:32px; line-height:1.1; margin:0; } h2 { font-size:17px; margin:0 0 12px; } p { margin:0; }
-.topo { display:flex; justify-content:space-between; align-items:center; min-height:44px; }
-.cartao { background:var(--cartao); border-radius:18px; padding:16px; min-width:0; }
-.suave { color:var(--suave); font-size:15px; }
-.num { font-weight:800; font-stretch:expanded; font-variant-numeric:tabular-nums; }
+main { max-width:560px; margin:auto; padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 104px); }
+section { display:grid; gap:36px; animation:entra .5s cubic-bezier(.16,1,.3,1); }
+@keyframes entra { from { transform:translateY(12px); } }
+h1, .num { font-weight:400; font-variant-numeric:lining-nums; letter-spacing:-.035em; } .num { letter-spacing:-.01em; }
+h1 { font-size:48px; line-height:1; margin:0; } h2 { font-size:22px; font-weight:400; letter-spacing:-.015em; margin:0 0 16px; } p { margin:0; }
+.topo { display:flex; justify-content:space-between; align-items:center; min-height:46px; }
+.cartao { border-top:1px solid var(--borda); padding:24px 0 0; min-width:0; }
+.suave { color:var(--suave); font-size:16px; font-weight:400; letter-spacing:0; } b { font-weight:500; } b.num { font-weight:400; }
 button, select, input, textarea { font:inherit; color:inherit; }
-button { border:0; background:none; min-height:44px; padding:0 4px; font-weight:600; color:var(--pista); cursor:pointer; }
-:focus-visible { outline:3px solid var(--bastao); outline-offset:2px; }
-.cheio { background:var(--pista); color:#fff; border-radius:99px; min-height:52px; padding:0 18px; width:100%; }
-@media (prefers-color-scheme: dark) { .cheio { background:#2B6CC0; } }
-.forte { background:var(--bastao); color:#10233F; } .perigo { color:var(--perigo); }
-.par { display:flex; gap:10px; } .par > * { flex:1; min-width:0; }
-.medidas { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:14px; }
-.medidas span { display:block; font-size:15px; color:var(--suave); } .medidas b { font-size:21px; white-space:nowrap; } .medidas small { color:var(--suave); }
-.pista { position:relative; } .pista svg { display:block; width:100%; }
-.pista path { fill:none; } .prog { transition:stroke-dasharray .9s ease-out; }
-.centro { position:absolute; inset:0; display:grid; place-content:center; text-align:center; } .centro b { font-size:clamp(28px,10vw,44px); line-height:1.1; }
-.legenda { display:flex; align-items:center; gap:10px; font-size:15px; } .legenda + .legenda { margin-top:10px; }
-.legenda i { width:28px; height:16px; border-radius:9px; background:#1D5FB4; padding:4px; } .legenda i::after { content:""; display:block; height:8px; border-radius:4px; background:var(--c); } .legenda span { margin-left:auto; color:var(--suave); }
-.treino { display:flex; justify-content:space-between; text-align:left; width:100%; color:var(--tinta); align-items:center; font-weight:400; } .treino > :last-child { text-align:right; }
-.mapa { position:relative; overflow:hidden; height:320px; border-radius:18px; background:var(--linha); } .mapa img { position:absolute; width:256px; height:256px; max-width:none; } .mapa svg { position:absolute; inset:0; width:100%; height:100%; }
-.mapa a { position:absolute; right:0; bottom:0; background:#fffd; color:#10233F; font-size:11px; padding:2px 6px; text-decoration:none; }
-.km { display:grid; grid-template-columns:44px 1fr 52px; gap:10px; align-items:center; font-variant-numeric:tabular-nums; font-size:15px; margin-top:8px; } .km i { height:10px; border-radius:5px; background:var(--pista); } .km span:last-child { text-align:right; }
+button { border:0; background:none; min-height:44px; padding:0 4px; font-weight:400; color:var(--tinta); cursor:pointer; }
+button:active { transform:scale(.98); }
+:focus-visible { outline:2px solid var(--tinta); outline-offset:3px; }
+.cheio { border:1px solid var(--aco); border-radius:6px; min-height:54px; padding:0 18px; width:100%; }
+.claro { background:var(--tinta); border-color:var(--tinta); color:#070708; } .forte { background:var(--tinta); border-color:var(--tinta); color:#070708; } .forte::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--lava); margin-right:10px; } .perigo { color:#FF7A69; }
+.par { display:flex; gap:12px; } .par > * { flex:1; min-width:0; }
+.medidas { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:20px 14px; }
+.medidas span { display:block; font-size:15px; color:var(--suave); } .medidas b { font-size:34px; line-height:1.15; white-space:nowrap; } .medidas small { color:var(--suave); }
+.morcego svg { display:block; width:100%; overflow:visible; }
+.corpo { fill:#17171A; stroke:var(--aco); stroke-width:1; }
+#lava { fill:#4A4A51; transform:translateY(134px); transition:transform 1.4s cubic-bezier(.16,1,.3,1); }
+#onda { animation:onda 7s linear infinite; } @keyframes onda { to { transform:translateX(-80px); } }
+.total { text-align:center; margin-top:18px; } .total b { display:block; font-size:clamp(76px,26vw,116px); line-height:.95; } .total span { display:block; margin-top:12px; font-style:italic; font-size:20px; }
+.meta { display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid var(--borda); } .meta span { color:var(--suave); text-align:right; }
+.fio { height:3px; background:var(--borda); } .fio i { display:block; height:100%; background:var(--lava); transform-origin:left; transform:scaleX(0); transition:transform 1s cubic-bezier(.16,1,.3,1); }
+.treino { display:flex; justify-content:space-between; text-align:left; width:100%; align-items:center; gap:12px; font-weight:400; padding-bottom:4px; } .treino > :last-child { text-align:right; white-space:nowrap; } .treino .num { font-size:25px; line-height:1.1; }
+.mapa { position:relative; overflow:hidden; height:340px; border-radius:10px; border:1px solid var(--borda); background:var(--placa); } .mapa img { position:absolute; width:256px; height:256px; max-width:none; filter:invert(1) grayscale(1) brightness(.62) contrast(1.25); } .mapa svg { position:absolute; inset:0; width:100%; height:100%; }
+.mapa a { position:absolute; right:0; bottom:0; background:#070708d9; color:var(--suave); font-size:11px; padding:3px 7px; text-decoration:none; }
+.km { display:grid; grid-template-columns:44px 1fr 52px; gap:12px; align-items:center; font-variant-numeric:tabular-nums; font-size:15px; margin-top:10px; } .km i { height:6px; background:var(--aco); } .km .veloz { background:var(--lava); } .km span:last-child { text-align:right; }
 svg text { fill:var(--suave); font-size:11px; }
-.seg { display:flex; background:var(--linha); border-radius:12px; padding:3px; } .seg button { flex:1; color:var(--tinta); border-radius:10px; min-height:40px; font-size:15px; } .seg [aria-pressed=true] { background:var(--cartao); }
-nav { position:fixed; inset:auto 0 0; display:flex; background:var(--cartao); border-top:1px solid var(--linha); padding-bottom:env(safe-area-inset-bottom); } nav button { flex:1; min-height:56px; color:var(--suave); font-size:15px; } nav [aria-current=page] { color:var(--pista); box-shadow:inset 0 3px var(--pista); }
-dialog { border:0; border-radius:20px; background:var(--cartao); color:var(--tinta); width:min(92vw,480px); max-height:85vh; padding:20px; } dialog::backdrop { background:#0008; }
-dialog form { display:grid; gap:14px; } label { display:grid; gap:4px; font-size:15px; } input, textarea { width:100%; border:1px solid var(--suave); border-radius:10px; padding:10px; background:var(--fundo); font-size:17px; } ol { margin:0; padding-left:22px; display:grid; gap:8px; }
-@media (prefers-reduced-motion: reduce) { .prog { transition:none; } }
+.seg { display:flex; border:1px solid var(--borda); border-radius:6px; } .seg button { flex:1; color:var(--suave); font-size:15px; min-height:46px; } .seg [aria-pressed=true] { color:var(--tinta); box-shadow:inset 0 -2px var(--lava); }
+body::before { content:''; position:fixed; z-index:1; inset:0 0 auto; height:env(safe-area-inset-top); background:var(--noite); }
+nav { position:fixed; inset:auto 0 0; display:flex; background:var(--noite); border-top:1px solid var(--borda); padding-bottom:env(safe-area-inset-bottom); } nav button { flex:1; min-height:60px; color:var(--suave); font-size:15px; } nav [aria-current=page] { color:var(--tinta); font-style:italic; box-shadow:inset 0 2px var(--lava); }
+dialog { border:1px solid var(--borda); border-radius:12px; background:var(--placa); color:var(--tinta); width:min(92vw,480px); max-height:85vh; padding:24px; } html:has(dialog[open]) { overflow:hidden; } dialog::backdrop { background:#000c; }
+dialog form { display:grid; gap:18px; } dialog h2 { margin:0; font-size:20px; } label { display:grid; gap:6px; font-size:15px; } input, textarea { width:100%; border:1px solid var(--aco); border-radius:6px; padding:12px; background:var(--noite); font-size:17px; } ol { margin:0; padding-left:22px; display:grid; gap:10px; }
+@media (prefers-reduced-motion: reduce) { section, #onda { animation:none; } #lava, .fio i { transition:none; } }
 </style>
 </head>
 <body>
 <main>
   <section id="hoje">
     <div class="topo"><h1>Hoje</h1><button id="abrirMetas">Metas</button></div>
-    <div id="pista" class="pista"></div>
-    <div class="cartao" id="faltas"></div>
-    <div class="par"><button class="cheio" id="buscar">1. Buscar</button><button class="cheio forte" id="colar">2. Colar passos</button></div>
-    <button id="ajuda">Como ligar ao app Saúde</button>
+    <div id="pista" class="morcego"></div>
+    <div id="faltas"></div>
+    <div class="par"><button class="cheio" id="buscar">1. Buscar</button><button class="cheio claro" id="colar">2. Colar</button></div>
+    <button id="ajuda" class="suave">Como ligar ao app Saúde</button>
     <div id="ultimo"></div>
   </section>
   <section id="gravar" hidden>
     <h1>Gravar</h1>
     <div class="seg" id="modalidades"></div>
-    <div id="mapaVivo" class="mapa" hidden></div>
     <div class="cartao medidas" id="vivo" hidden></div>
-    <p class="suave" id="avisoGps">Deixe a tela acesa e este app aberto durante o treino. Com o iPhone bloqueado, o Safari para de registrar a rota.</p>
     <div class="par" id="botoes"></div>
+    <p class="suave" id="avisoGps"></p>
+    <div id="mapaVivo" class="mapa" hidden></div>
   </section>
-  <section id="treinos" hidden><h1>Treinos</h1><div id="lista" style="display:grid;gap:10px"></div></section>
+  <section id="treinos" hidden><h1>Treinos</h1><div id="lista" style="display:grid;gap:12px"></div></section>
   <section id="detalhe" hidden></section>
   <section id="evolucao" hidden>
     <h1>Evolução</h1>
@@ -84,26 +87,30 @@ dialog form { display:grid; gap:14px; } label { display:grid; gap:4px; font-size
 <dialog id="dMetas"><form method="dialog"><h2>Metas</h2>
   <label>Passos por dia<input id="mPassos" type="number" inputmode="numeric" min="500" max="100000" required></label>
   <label>Km de treino por semana<input id="mKm" type="number" inputmode="numeric" min="1" max="1000" required></label>
-  <button class="cheio">Salvar metas</button></form></dialog>
+  <label>Seu peso em kg, para estimar as calorias<input id="mPeso" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="Opcional"></label>
+  <button class="cheio">Salvar metas</button><button type="button" id="cancelarMetas">Cancelar</button></form></dialog>
 <dialog id="dColar"><form method="dialog"><h2>Passos de hoje</h2>
   <label>Cole o que o atalho copiou ou digite o número<textarea id="texto" rows="3"></textarea></label>
   <p class="perigo" id="erroColar" role="alert"></p><button class="cheio" id="salvarPassos" type="button">Salvar passos</button><button>Fechar</button></form></dialog>
-<dialog id="dAjuda"><form method="dialog"><h2>Ligar ao app Saúde</h2>
+<dialog id="dAjuda"><form method="dialog"><h2 tabindex="-1" autofocus style="outline:0">Ligar ao app Saúde</h2>
   <p class="suave">Um site não consegue ler o Saúde sozinho. O app Atalhos, que já vem no iPhone, faz a ponte. Você monta uma vez só:</p>
   <ol><li>Abra <b>Atalhos</b>, toque em <b>+</b> e dê o nome <b>Meu Ritmo</b>.</li>
   <li>Adicione <b>Buscar Amostras de Saúde</b>: tipo <b>Passos</b>, <b>Data de Início</b> é <b>hoje</b>, agrupar por <b>Dia</b>.</li>
   <li>Adicione <b>Obter Detalhes de Amostras de Saúde</b> e escolha <b>Valor</b>.</li>
   <li>Adicione <b>Copiar para a Área de Transferência</b>.</li></ol>
-  <p class="suave">Depois é só tocar em “1. Buscar”, voltar para cá e tocar em “2. Colar passos”. Os nomes podem variar um pouco conforme a versão do iOS.</p>
+  <p class="suave">Depois é só tocar em “1. Buscar”, voltar para cá e tocar em “2. Colar”. Os nomes podem variar um pouco conforme a versão do iOS.</p>
   <button class="cheio">Entendi</button></form></dialog>
 
 <script src="calculo.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const MOD = { corrida: 'Corrida', caminhada: 'Caminhada', pedalada: 'Pedalada' };
+const nomeMod = m => Object.hasOwn(MOD, m) ? MOD[m] : 'Treino';
 const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
 const gravar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-let metas = ler('metas', { passos: 8000, km: 15 }), passos = ler('passos', {}), treinos = [], dias = 7;
+const metasOk = m => Number.isFinite(m?.passos) && m.passos > 0 && Number.isFinite(m.km) && m.km > 0;
+let metas = ler('metas', null), passos = ler('passos', {}), treinos = [], dias = 7;
+if (!metasOk(metas)) metas = { passos: 8000, km: 15 };
 const n = v => Math.round(v).toLocaleString('pt-BR');
 
 // Treinos ficam no IndexedDB, que comporta rotas longas.
@@ -121,19 +128,21 @@ async function carregar() { treinos = (await db('readonly', s => s.getAll())).so
 function inicioSemana(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x; }
 function metrosSemana(ini) { const fim = new Date(ini); fim.setDate(fim.getDate() + 7); return treinos.filter(t => t.inicio >= +ini && t.inicio < +fim).reduce((s, t) => s + t.metros, 0); }
 const medida = (nome, valor, un = '') => `<div><span>${nome}</span><b class="num">${valor}</b> <small>${un}</small></div>`;
-const linha = t => `<button class="treino cartao" data-treino="${Number(t.inicio)}"><div><b>${MOD[t.mod] || 'Treino'}</b><div class="suave">${new Date(t.inicio).toLocaleString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div><div><b class="num">${km(t.metros)} km</b><div class="suave">${relogio(t.tempo)}</div></div></button>`;
+const medidaKcal = (m, metros, tempo, alts) => { const c = calorias(m, metas.peso, metros, tempo, subida(alts)); return c == null ? '' : medida('Calorias', '≈ ' + n(c), 'kcal'); };
+const linha = t => `<button class="treino cartao" data-treino="${Number(t.inicio)}"><div><b>${nomeMod(t.mod)}</b><div class="suave">${new Date(t.inicio).toLocaleString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div><div><b class="num">${km(t.metros)} km</b><div class="suave">${relogio(t.tempo)}</div></div></button>`;
 
-function volta(rec) { const r = 100 - rec, dir = 310 - rec - r, esq = rec + r; return `M${dir} ${200 - rec}A${r} ${r} 0 0 0 ${dir} ${rec}L${esq} ${rec}A${r} ${r} 0 0 0 ${esq} ${200 - rec}Z`; }
-// Raia de fora: km da semana. Raia de dentro: passos de hoje.
-$('pista').innerHTML = `<svg viewBox="0 0 310 200" aria-hidden="true"><path d="${volta(20)}" stroke="#1D5FB4" stroke-width="40"/><path d="${volta(20)}" stroke="#fffb" stroke-width="1.5"/><path class="prog" id="pSemana" d="${volta(10)}" pathLength="1" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 2"/><path class="prog" id="pPassos" d="${volta(30)}" pathLength="1" stroke="#FFC629" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 2"/></svg><div class="centro"><b class="num" id="nPassos"></b><span class="suave" id="dePassos"></span></div>`;
-function progresso(id, v) { $(id).style.strokeDasharray = `${Math.min(v, 1)} 2`; $(id).style.opacity = v > 0 ? 1 : 0; }
+// O morcego enche de lava conforme os passos do dia; o fio mostra os km da semana.
+const MORCEGO = 'M160 49L166 47L173 26C176 38 178 48 181 56C194 58 207 52 213 40C217 32 218 24 217 16C262 26 298 58 314 112C300 97 281 95 266 108C253 96 231 98 218 115C200 103 174 113 160 150C146 113 120 103 102 115C89 98 67 96 54 108C39 95 20 97 6 112C22 58 58 26 103 16C102 24 103 32 107 40C113 52 126 58 139 56C142 48 144 38 147 26L154 47L160 49Z';
+$('pista').innerHTML = `<svg viewBox="0 10 320 146" aria-hidden="true"><clipPath id="forma"><path d="${MORCEGO}"/></clipPath><path class="corpo" d="${MORCEGO}"/><g><g clip-path="url(#forma)"><g id="lava"><g id="onda"><path d="M0 16q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0V170H0Z"/><g fill="none" stroke="var(--lava)">${[[26, .08], [17, .13], [10, .22], [4, 1]].map(([l, o]) => `<path d="M0 16q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0q20 -5 40 0t40 0" stroke-width="${l}" stroke-opacity="${o}"/>`).join('')}</g></g></g></g></g></svg><div class="total"><b class="num" id="nPassos"></b><span class="suave" id="dePassos"></span></div>`;
+const parte = v => Math.min(Math.max(v, 0), 1);
 
 function desenhar() {
   const hoje = passos[diaISO(new Date())], metros = metrosSemana(inicioSemana(new Date()));
-  $('nPassos').textContent = hoje == null ? '–' : n(hoje); $('dePassos').textContent = `de ${n(metas.passos)} passos`;
-  progresso('pPassos', (hoje || 0) / metas.passos); progresso('pSemana', metros / 1000 / metas.km);
+  $('nPassos').textContent = hoje == null ? '–' : n(hoje); 
+  $('lava').style.transform = `translateY(${hoje ? (1 - parte(hoje / metas.passos)) * 134 - (hoje >= metas.passos ? 6 : 0) : 150}px)`;
   const fp = metas.passos - (hoje || 0), fk = metas.km * 1000 - metros;
-  $('faltas').innerHTML = `<div class="legenda"><i style="--c:#FFC629"></i><b>Passos</b><span>${hoje == null ? 'Ainda sem dados de hoje' : fp > 0 ? `Faltam ${n(fp)} hoje` : 'Meta de hoje batida'}</span></div><div class="legenda"><i style="--c:#fff"></i><b>Semana</b><span>${fk > 0 ? `Faltam ${km(fk)} km de treino` : 'Meta da semana batida'}</span></div>`;
+  $('dePassos').textContent = hoje == null ? `Meta: ${n(metas.passos)} passos` : fp > 0 ? fp === 1 ? 'Falta 1 passo' : `Faltam ${n(fp)} passos` : 'Meta de hoje batida';
+  $('faltas').innerHTML = `<div class="meta"><b>Semana</b><span>${fk > 0 ? `${km(metros)} de ${n(metas.km)} km` : `${km(metros)} km, meta batida`}</span></div><div class="fio"><i style="transform:scaleX(${parte(metros / 1000 / metas.km)})"></i></div>`;
   $('ultimo').innerHTML = treinos[0] ? linha(treinos[0]) : '';
   $('lista').innerHTML = treinos.map(linha).join('') || '<p class="cartao suave">Nenhum treino ainda. Grave o primeiro na aba Gravar.</p>';
   const serie = Array.from({ length: dias }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - dias + 1 + i); return { d, v: passos[diaISO(d)] ?? null }; });
@@ -141,14 +150,14 @@ function desenhar() {
   $('periodo').innerHTML = [7, 30].map(q => `<button data-dias="${q}" aria-pressed="${q === dias}">${q} dias</button>`).join('');
   $('gPassos').innerHTML = `<h2>Passos por dia <span class="suave">meta ${n(metas.passos)}</span></h2><div class="medidas">${medida('Média', com.length ? n(com.reduce((s, x) => s + x.v, 0) / com.length) : '–')}${medida('Meta batida em', com.filter(x => x.v >= metas.passos).length, `de ${com.length} dias`)}</div>${barras(serie, metas.passos)}`;
   const semanas = Array.from({ length: 12 }, (_, i) => { const d = inicioSemana(new Date()); d.setDate(d.getDate() - 7 * (11 - i)); return { d, v: metrosSemana(d) / 1000 }; });
-  $('gKm').innerHTML = `<h2>Km de treino por semana <span class="suave">meta ${n(metas.km)}</span></h2>${barras(semanas, metas.km)}<p class="suave">Azul forte: meta batida. A linha tracejada é a sua meta.</p>`;
+  $('gKm').innerHTML = `<h2>Km de treino por semana <span class="suave">meta ${n(metas.km)}</span></h2>${barras(semanas, metas.km)}<p class="suave">Topo vermelho: meta batida. A linha tracejada é a sua meta.</p>`;
 }
 function barras(dados, meta) {
   const max = Math.max(meta, ...dados.map(x => x.v || 0)) * 1.1, W = 330, H = 150, larg = W / dados.length, y = v => H - v / max * (H - 16), cada = Math.ceil(dados.length / 6);
   const rot = d => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'numeric' });
   return `<svg viewBox="0 0 ${W} 172" width="100%" role="img" aria-label="${dados.map(x => `${rot(x.d)}: ${x.v == null ? 'sem dados' : x.v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`).join('; ')}">` +
-    dados.map((x, i) => `<rect x="${i * larg + larg * .15}" y="${y(x.v || 0)}" width="${larg * .7}" height="${H - y(x.v || 0)}" rx="2" fill="var(--pista)" opacity="${x.v >= meta ? 1 : .4}"/>` + ((dados.length - 1 - i) % cada ? '' : `<text x="${i === dados.length - 1 ? W : (i + .5) * larg}" y="167" text-anchor="${i === dados.length - 1 ? 'end' : 'middle'}">${rot(x.d)}</text>`)).join('') +
-    `<line x1="0" x2="${W}" y1="${y(meta)}" y2="${y(meta)}" stroke="var(--tinta)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>`;
+    dados.map((x, i) => `<rect x="${i * larg + larg * .04}" y="${y(x.v || 0)}" width="${larg * .92}" height="${H - y(x.v || 0)}" fill="${x.v >= meta ? '#6A6A72' : 'var(--aco)'}"/>` + (x.v >= meta ? `<rect x="${i * larg + larg * .04}" y="${y(x.v)}" width="${larg * .92}" height="4" fill="var(--lava)"/>` : '') + ((dados.length - 1 - i) % cada ? '' : `<text x="${i === dados.length - 1 ? W : (i + .5) * larg}" y="167" text-anchor="${i === dados.length - 1 ? 'end' : 'middle'}">${rot(x.d)}</text>`)).join('') +
+    `<line x1="0" x2="${W}" y1="${y(meta)}" y2="${y(meta)}" stroke="var(--tinta)" stroke-opacity=".7" stroke-dasharray="3 5"/></svg>`;
 }
 
 // Mapa com blocos do OpenStreetMap e a rota por cima.
@@ -171,7 +180,7 @@ function mapa(el, pts, vivo) {
   }
   for (const [c, img] of el._blocos) if (!usados.has(c)) { img.remove(); el._blocos.delete(c); }
   const q = pts.map(p => { const [x, y] = mundo(p, z); return [(x - ox).toFixed(1), (y - oy).toFixed(1)]; }), i = q[0], f = q[q.length - 1];
-  el._svg.innerHTML = `<polyline points="${q.join(' ')}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${q.join(' ')}" fill="none" stroke="#1D5FB4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${i[0]}" cy="${i[1]}" r="7" fill="#2F7D57" stroke="#fff" stroke-width="3"/><circle cx="${f[0]}" cy="${f[1]}" r="7" fill="#FFC629" stroke="#10233F" stroke-width="3"/>`;
+  el._svg.innerHTML = `<g fill="none" stroke="#FC240F" stroke-linejoin="round" stroke-linecap="round">${[[16, .12], [9, .25], [4, 1]].map(([l, o]) => `<polyline points="${q.join(' ')}" stroke-width="${l}" stroke-opacity="${o}"/>`).join('')}</g><circle cx="${i[0]}" cy="${i[1]}" r="5" fill="#070708" stroke="#F2F1EF" stroke-width="2.5"/><circle cx="${f[0]}" cy="${f[1]}" r="7" fill="#F2F1EF" stroke="#FC240F" stroke-width="3"/>`;
 }
 
 function abrir(aba) {
@@ -180,25 +189,30 @@ function abrir(aba) {
   scrollTo(0, 0); if (aba === 'gravar') pintarGravacao();
 }
 function detalhe(t) {
-  const perc = percurso(t.pontos, t.pausas), ps = parciais(perc), lento = Math.max(...ps.map(p => p.tempo / p.metros)), alts = t.pontos.map(p => p[2]).filter(a => a != null);
-  $('detalhe').innerHTML = `<div class="topo"><button id="voltar">Voltar</button><button class="perigo" id="apagar">Apagar treino</button></div><h1>${MOD[t.mod] || 'Treino'}</h1>` +
+  const altura = $('treinos').hidden ? 0 : scrollY;
+  const perc = percurso(t.pontos, t.pausas), ps = parciais(perc), rs = ps.map(p => p.tempo / p.metros), lento = Math.max(...rs), inteiros = rs.filter((_, i) => ps[i].metros === 1000), veloz = Math.min(...(inteiros.length ? inteiros : rs)), alts = t.pontos.map(p => p[2]).filter(a => a != null);
+  $('detalhe').innerHTML = `<div class="topo"><button id="voltar">Voltar</button><button class="perigo" id="apagar">Apagar treino</button></div><h1>${nomeMod(t.mod)}</h1>` +
     (t.pontos.length > 1 ? '<div class="mapa" id="mapaRota"></div>' : '<p class="cartao suave">Este treino foi gravado sem rota.</p>') +
-    `<div class="cartao medidas">${medida('Distância', km(t.metros), 'km')}${medida('Tempo', relogio(t.tempo))}${medida('Ritmo médio', ritmo(t.tempo, t.metros), '/km')}${alts.length ? medida('Subida', n(subida(alts)), 'm') : ''}</div>` +
-    (ps.length ? `<div class="cartao"><h2>Ritmo por km</h2>${ps.map((p, i) => `<div class="km"><span>${p.metros < 1000 ? km(p.metros) : i + 1}</span><i style="width:${p.tempo / p.metros / lento * 100}%"></i><span>${ritmo(p.tempo, p.metros)}</span></div>`).join('')}</div>` : '') + altitude(perc.filter(p => p.alt != null));
+    `<div class="cartao medidas">${medida('Distância', km(t.metros), 'km')}${medida('Tempo', relogio(t.tempo))}${medida('Ritmo médio', ritmo(t.tempo, t.metros), '/km')}${alts.length ? medida('Subida', n(subida(alts)), 'm') : ''}${medidaKcal(t.mod, t.metros, t.tempo, alts)}</div>${metas.peso ? '' : '<p class="suave">Para ver as calorias, informe seu peso em Hoje > Metas.</p>'}` +
+    (ps.length ? `<div class="cartao"><h2>Ritmo por km</h2>${ps.map((p, i) => `<div class="km"><span>${p.metros < 995 ? km(p.metros) : i + 1}</span><i class="${rs[i] === veloz ? 'veloz' : ''}" style="width:${rs[i] / lento * 100}%"></i><span>${ritmo(p.tempo, p.metros)}</span></div>`).join('')}<p class="suave" style="margin-top:16px">Vermelho: km mais rápido.</p></div>` : '') + altitude(perc.filter(p => p.alt != null));
   abrir('detalhe');
   if (t.pontos.length > 1) mapa($('mapaRota'), t.pontos);
-  $('voltar').onclick = () => abrir('treinos');
+  $('voltar').onclick = () => { abrir('treinos'); scrollTo(0, altura); };
+  onresize = () => { if (!$('detalhe').hidden && $('mapaRota')) mapa($('mapaRota'), t.pontos); };
   $('apagar').onclick = async () => { if (confirm('Apagar este treino? Não dá para desfazer.')) { await db('readwrite', s => s.delete(t.inicio)); await carregar(); abrir('treinos'); } };
 }
 function altitude(p) {
   if (p.length < 2 || !p[p.length - 1].d) return '';
   const a = p.map(x => x.alt), min = Math.min(...a), max = Math.max(...a, min + 10), fim = p[p.length - 1].d;
-  return `<div class="cartao"><h2>Altitude</h2><svg viewBox="0 0 330 120" width="100%" role="img" aria-label="De ${n(min)} a ${n(Math.max(...a))} metros"><path d="M0 100${p.map(x => `L${(x.d / fim * 330).toFixed(1)} ${(100 - (x.alt - min) / (max - min) * 82).toFixed(1)}`).join('')}L330 100Z" fill="var(--gramado)" opacity=".75"/><text x="0" y="11">${n(max)} m</text><text x="0" y="116">${n(min)} m</text><text x="330" y="116" text-anchor="end">${km(fim)} km</text></svg></div>`;
+  return `<div class="cartao"><h2>Altitude</h2><svg viewBox="0 0 330 120" width="100%" role="img" aria-label="De ${n(min)} a ${n(Math.max(...a))} metros"><path d="M0 100${p.map(x => `L${(x.d / fim * 330).toFixed(1)} ${(100 - (x.alt - min) / (max - min) * 82).toFixed(1)}`).join('')}L330 100Z" fill="var(--aco)"/><text x="0" y="11">${n(max)} m</text><text x="0" y="116">${n(min)} m</text><text x="330" y="116" text-anchor="end">${km(fim)} km</text></svg></div>`;
 }
 
 // Gravação: salva a cada ponto, para não perder o treino se o app fechar.
-let g = ler('gravando', null), mod = 'corrida', vigia = null, trava = null;
-if (g && !g.fim && !g.pausa) { g.pausa = g.pontos.length ? g.pontos[g.pontos.length - 1][3] : g.inicio; guardar(); }
+const AVISO = 'Deixe a tela acesa e este app aberto durante o treino. Com o iPhone bloqueado, o Safari para de registrar a rota.';
+$('avisoGps').textContent = AVISO;
+let g = ler('gravando', null); if (!(Number.isFinite(g?.inicio) && Array.isArray(g.pontos) && Array.isArray(g.pausas))) g = null;
+let salvando = false, mod = 'corrida', vigia = null, trava = null;
+if (g && !g.fim && !g.pausa) { g.pausa = Math.max(g.inicio, g.pontos.at(-1)?.[3] ?? 0, g.pausas.at(-1)?.[1] ?? 0); guardar(); }
 function guardar() { try { g ? gravar('gravando', g) : localStorage.removeItem('gravando'); } catch { $('avisoGps').textContent = 'Sem espaço para guardar o treino em andamento. Termine e salve agora.'; } }
 const tempoAtivo = () => ((g.fim || g.pausa || Date.now()) - g.inicio - g.pausas.reduce((s, [a, b]) => s + b - a, 0)) / 1000;
 async function telaAcesa() { try { trava = await navigator.wakeLock?.request('screen'); } catch { /* sem suporte: vale o aviso na tela */ } }
@@ -207,62 +221,78 @@ function ligarGps() {
   vigia = navigator.geolocation.watchPosition(({ coords: c, timestamp }) => {
     if (!g || g.pausa || g.fim || c.accuracy > 25) return;
     const u = g.pontos[g.pontos.length - 1], p = [+c.latitude.toFixed(6), +c.longitude.toFixed(6), c.altitude == null ? null : Math.round(c.altitude * 10) / 10, Math.round(timestamp)];
-    if (p[3] < g.inicio || (u && (p[3] <= u[3] || metrosEntre(u, p) < 5))) return;
-    g.pontos.push(p); guardar(); pintarGravacao();
+    // Passo curto demais é tremor do GPS; velocidade impossível é salto.
+    const m = u ? metrosEntre(u, p) : 0, maxima = g.mod === 'pedalada' ? 25 : 12, minimo = g.mod === 'caminhada' ? 10 : 5;
+    if (p[3] < g.inicio || (u && (p[3] <= u[3] || m < minimo || m / ((p[3] - u[3]) / 1000) > maxima))) return;
+    $('avisoGps').textContent = AVISO; g.pontos.push(p); guardar(); pintarGravacao();
   }, e => { $('avisoGps').textContent = e.code === 1 ? 'Sem acesso à localização. Libere em Ajustes > Privacidade e Segurança > Serviços de Localização > Sites do Safari.' : 'Procurando sinal de GPS. Vá para um lugar aberto.'; }, { enableHighAccuracy: true, maximumAge: 0 });
 }
 function desligarGps() { if (vigia != null) navigator.geolocation.clearWatch(vigia); vigia = null; trava?.release(); trava = null; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { desenhar(); if (vigia != null) telaAcesa(); } });
 const acoes = {
-  comecar() { g = { mod, inicio: Date.now(), pausas: [], pontos: [] }; guardar(); ligarGps(); },
+  comecar() { g = { mod, inicio: Date.now(), pausas: [], pontos: [] }; $('avisoGps').textContent = AVISO; guardar(); ligarGps(); },
   pausar() { g.pausa = Date.now(); guardar(); desligarGps(); },
   retomar() { g.pausas.push([g.pausa, Date.now()]); delete g.pausa; guardar(); ligarGps(); },
   terminar() { g.fim = g.pausa; delete g.pausa; guardar(); },
   descartar() { if (confirm('Descartar este treino? A rota será apagada.')) { g = null; guardar(); } },
   async salvar() {
+    if (salvando) return; salvando = true;
     const perc = percurso(g.pontos, g.pausas);
     try { await db('readwrite', s => s.put({ inicio: g.inicio, mod: g.mod, metros: perc.length ? perc[perc.length - 1].d : 0, tempo: tempoAtivo(), pausas: g.pausas, pontos: g.pontos })); }
-    catch (e) { alert('O treino não foi salvo: ' + e.message + '. Toque em Salvar de novo.'); return; }
+    catch (e) { alert('O treino não foi salvo: ' + e.message + '. Toque em Salvar de novo.'); return; } finally { salvando = false; }
     const id = g.inicio; g = null; guardar(); await carregar(); detalhe(treinos.find(t => t.inicio === id));
   }
 };
-function numerosVivos() { if (!g) return; const p = percurso(g.pontos, g.pausas), d = p.length ? p[p.length - 1].d : 0, t = tempoAtivo(); $('vivo').innerHTML = medida('Tempo', relogio(t)) + medida('Distância', km(d), 'km') + medida('Ritmo', ritmo(t, d), '/km'); }
+function numerosVivos() { if (!g) return; const p = percurso(g.pontos, g.pausas), d = p.length ? p[p.length - 1].d : 0, t = tempoAtivo(); $('vivo').innerHTML = medida('Tempo', relogio(t)) + medida('Distância', km(d), 'km') + medida('Ritmo', ritmo(t, d), '/km') + medidaKcal(g.mod, d, t, g.pontos.map(x => x[2]).filter(a => a != null)); }
 function pintarGravacao() {
   $('modalidades').hidden = !!g; $('vivo').hidden = !g; $('mapaVivo').hidden = !g?.pontos.length;
   $('modalidades').innerHTML = Object.entries(MOD).map(([k, v]) => `<button data-mod="${k}" aria-pressed="${k === mod}">${v}</button>`).join('');
   const b = (a, txt, cl) => `<button data-acao="${a}" class="${cl}">${txt}</button>`;
-  $('botoes').innerHTML = !g ? b('comecar', `Começar ${MOD[mod].toLowerCase()}`, 'cheio forte') : g.fim ? b('descartar', 'Descartar', 'perigo') + b('salvar', 'Salvar', 'cheio forte') : g.pausa ? b('terminar', 'Terminar', 'cheio') + b('retomar', 'Retomar', 'cheio forte') : b('pausar', 'Pausar', 'cheio');
+  const bs = !g ? b('comecar', `Começar ${MOD[mod].toLowerCase()}`, 'cheio forte') : g.fim ? b('descartar', 'Descartar', 'perigo') + b('salvar', 'Salvar', 'cheio forte') : g.pausa ? b('terminar', 'Terminar', 'cheio') + b('retomar', 'Retomar', 'cheio forte') : b('pausar', 'Pausar', 'cheio');
+  if ($('botoes')._html !== bs) $('botoes').innerHTML = $('botoes')._html = bs;
   numerosVivos(); if (g?.pontos.length && !$('gravar').hidden) mapa($('mapaVivo'), g.pontos, true);
 }
 setInterval(() => { if (g && !g.pausa && !g.fim && !$('gravar').hidden) numerosVivos(); }, 1000);
 
-function receberPassos(txt) { const r = lerPassos(txt, diaISO(new Date())); if (!r) return false; Object.assign(passos, r); gravar('passos', passos); desenhar(); return true; }
+function receberPassos(txt) { const r = lerPassos(txt, diaISO(new Date())); if (!r) return false; const novos = { ...passos, ...r }; try { gravar('passos', novos); } catch { alert('Sem espaço para guardar os passos.'); return true; } passos = novos; desenhar(); return true; }
 $('buscar').onclick = () => { location.href = 'shortcuts://run-shortcut?name=Meu%20Ritmo'; };
 $('colar').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* negado: cai no campo manual */ } if (!receberPassos(t)) { $('texto').value = ''; $('erroColar').textContent = t ? 'O que está copiado não é um número de passos.' : ''; $('dColar').showModal(); } };
 $('salvarPassos').onclick = () => { if (receberPassos($('texto').value)) $('dColar').close(); else $('erroColar').textContent = 'Digite só o número, por exemplo 8123.'; };
 $('ajuda').onclick = () => $('dAjuda').showModal();
-$('abrirMetas').onclick = () => { $('mPassos').value = metas.passos; $('mKm').value = metas.km; $('dMetas').showModal(); };
-$('dMetas').querySelector('form').onsubmit = () => { metas = { passos: +$('mPassos').value, km: +$('mKm').value }; gravar('metas', metas); desenhar(); };
+$('abrirMetas').onclick = () => { $('mPassos').value = metas.passos; $('mKm').value = metas.km; $('mPeso').value = metas.peso ?? ''; $('dMetas').showModal(); };
+$('cancelarMetas').onclick = () => $('dMetas').close();
+$('dMetas').querySelector('form').onsubmit = () => { const novas = { passos: +$('mPassos').value, km: +$('mKm').value, peso: +$('mPeso').value || null }; try { gravar('metas', novas); } catch { alert('Sem espaço para guardar as metas.'); return; } metas = novas; desenhar(); };
 $('exportar').onclick = async () => {
   const f = new File([JSON.stringify({ metas, passos, treinos })], `meu-ritmo-${diaISO(new Date())}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {});
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click();
 };
 $('importar').onclick = () => $('arquivo').click();
+const num = v => Number.isFinite(v) && v >= 0;
+const treinoOk = t => num(t.inicio) && num(t.metros) && num(t.tempo) && Array.isArray(t.pausas) && t.pausas.every(p => p.length === 2 && p.every(num)) && Array.isArray(t.pontos) && t.pontos.every(p => p.length === 4 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && (p[2] === null || Number.isFinite(p[2])) && num(p[3]));
 $('arquivo').onchange = async e => {
+  let c, novos, novasMetas;
   try {
-    const c = JSON.parse(await e.target.files[0].text());
-    if (!Array.isArray(c.treinos) || !(c.metas.passos > 0 && c.metas.km > 0) || !c.treinos.every(t => Number.isFinite(t.inicio) && Number.isFinite(t.metros) && Number.isFinite(t.tempo) && Array.isArray(t.pausas) && Array.isArray(t.pontos) && t.pontos.every(p => p.every(v => v === null || Number.isFinite(v))))) throw 0;
-    await db('readwrite', s => { c.treinos.forEach(t => s.put(t)); });
-    for (const [d, v] of Object.entries(c.passos)) if (/^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(v)) passos[d] = v;
-    metas = { passos: +c.metas.passos, km: +c.metas.km }; gravar('passos', passos); gravar('metas', metas); await carregar(); alert('Cópia restaurada.');
-  } catch { alert('Este arquivo não é uma cópia válida do Meu Ritmo.'); }
+    c = JSON.parse(await e.target.files[0].text());
+    if (!metasOk(c.metas) || !c.treinos.every(treinoOk)) throw 0;
+    novasMetas = { passos: c.metas.passos, km: c.metas.km, peso: num(c.metas.peso) ? c.metas.peso : metas.peso };
+    novos = { ...passos, ...Object.fromEntries(Object.entries(c.passos).filter(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d) && num(v))) };
+  } catch { e.target.value = ''; alert('Este arquivo não é uma cópia válida do Meu Ritmo.'); return; }
   e.target.value = '';
+  try {
+    gravar('passos', novos); gravar('metas', novasMetas);
+    await db('readwrite', s => { c.treinos.forEach(t => s.put(t)); });
+  } catch {
+    try { gravar('passos', passos); gravar('metas', metas); } catch { /* sem espaço nem para desfazer */ }
+    alert('Não deu para guardar a cópia neste iPhone. Nada foi mudado.'); return;
+  }
+  passos = novos; metas = novasMetas; await carregar(); alert('Cópia restaurada.');
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, foco = document.activeElement === b;
   if (d.aba) abrir(d.aba); if (d.dias) { dias = +d.dias; desenhar(); } if (d.mod) { mod = d.mod; pintarGravacao(); }
   if (d.treino) detalhe(treinos.find(t => t.inicio === +d.treino)); if (d.acao) { acoes[d.acao](); if (d.acao !== 'salvar') pintarGravacao(); }
+  if (foco && !b.isConnected) document.querySelector(d.dias ? `[data-dias="${d.dias}"]` : d.mod ? `[data-mod="${d.mod}"]` : '#botoes button:last-child')?.focus();
 });
 abrir(g ? 'gravar' : 'hoje'); desenhar(); carregar().catch(e => alert('Não deu para abrir seus treinos: ' + e.message));
 navigator.storage?.persist?.(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
